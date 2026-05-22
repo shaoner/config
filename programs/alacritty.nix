@@ -1,0 +1,66 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+{
+  programs.alacritty = {
+    enable = true;
+    settings = {
+      env = {
+        TERM = "xterm-24bits";
+      };
+      window = {
+        decorations = "None";
+      };
+      colors = {
+        # Default colors
+        primary = {
+          background = "0x0a1621";
+          foreground = "0xffffff";
+        };
+        # Colors the cursor will use if `custom_cursor_colors` is true
+        cursor = {
+          text = "0x122637";
+          cursor = "0x00ff80";
+        };
+        # Normal colors
+        normal = {
+          black = "0x000000";
+          red = "0xff0000";
+          green = "0x37dd21";
+          yellow = "0xfee409";
+          blue = "0x1460d2";
+          magenta = "0xff005d";
+          cyan = "0x00bbbb";
+          white = "0xbbbbbb";
+        };
+        # Bright colors
+        bright = {
+          black = "0x545454";
+          red = "0xf40d17";
+          green = "0x3bcf1d";
+          yellow = "0xecc809";
+          blue = "0x5555ff";
+          magenta = "0xff55ff";
+          cyan = "0x6ae3f9";
+          white = "0xffffff";
+        };
+      };
+      keyboard.bindings = [
+        {
+          key = "V";
+          mods = "Super";
+          action = "Paste";
+        }
+        {
+          key = "C";
+          mods = "Super";
+          action = "Copy";
+        }
+      ];
+    };
+  };
+}
